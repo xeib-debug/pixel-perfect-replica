@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Intro architecture
+
+- Keep the intro artwork as inline SVG and animate transform/opacity in the global design system so the zoom remains resolution-independent.
+- Keep document backgrounds transparent; only the temporary intro layer owns a backdrop so transparent-window hosts can show through.
+- Use the intro sequence hook for lifecycle and replay cleanup; keep its phase boundaries aligned with the CSS keyframes.
