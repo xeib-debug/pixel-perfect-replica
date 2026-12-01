@@ -167,7 +167,34 @@
   --intro-ink: oklch(0.09 0.015 310);
   --intro-control: oklch(0.8 0.015 310);
   --intro-control-bg: oklch(0.14 0.035 310 / 55%);
-  --intro-backdrop: radial-gradient(ellipse at 50% 70%, var(--intro-plum), var(--intro-night) 72%);
+  --intro-deep-blue: oklch(0.18 0.068 278);
+  --intro-horizon-warm: oklch(0.51 0.12 22);
+  --intro-satin-shadow: oklch(0.65 0.025 285);
+  --intro-satin-body: oklch(0.9 0.012 290);
+  --intro-backdrop: linear-gradient(
+    180deg,
+    var(--intro-night) 0%,
+    var(--intro-deep-blue) 38%,
+    var(--intro-plum) 70%,
+    var(--intro-horizon-warm) 100%
+  );
+  --intro-ambient-light:
+    radial-gradient(
+      ellipse at 28% 57%,
+      color-mix(in oklab, var(--intro-pink) 22%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 78% 45%,
+      color-mix(in oklab, var(--intro-cyan) 15%, transparent),
+      transparent 62%
+    );
+  --intro-vignette: radial-gradient(
+    ellipse at 50% 44%,
+    transparent 25%,
+    color-mix(in oklab, var(--intro-ink) 40%, transparent) 73%,
+    var(--intro-ink) 110%
+  );
   --font-display: "Anton", Impact, "Arial Black", sans-serif;
 }
 html,
@@ -199,14 +226,62 @@ body {
   overflow: hidden;
   animation: backdrop-out 5.5s linear both;
 }
+.intro-horizon {
+  position: absolute;
+  inset: 35% -10% -20%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    color-mix(in oklab, var(--intro-sunset) 25%, transparent),
+    color-mix(in oklab, var(--intro-pink) 12%, transparent) 35%,
+    transparent 70%
+  );
+}
+.intro-ambient {
+  position: absolute;
+  inset: -10%;
+  background: var(--intro-ambient-light);
+  animation: ambient-breathe 3s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.intro-mist {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  animation: mist-drift 12s ease-in-out infinite alternate;
+}
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: var(--intro-vignette);
+}
+.intro-particles {
+  position: absolute;
+  inset: 0;
+}
+.intro-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in oklab, var(--intro-paper) 70%, transparent),
+    color-mix(in oklab, var(--intro-pink) 25%, transparent) 40%,
+    transparent 72%
+  );
+  animation: tunnel-bloom 5.5s linear both;
+  mix-blend-mode: screen;
+}
 .intro-dust {
   position: absolute;
-  width: 2px;
-  height: 2px;
+  width: 1px;
+  height: 1px;
   border-radius: 50%;
   background: var(--intro-pink);
   box-shadow: 0 0 8px var(--intro-pink);
-  animation: dust-drift 3s ease-in-out infinite alternate;
+  animation: dust-drift 5s ease-in-out infinite alternate;
 }
 .intro-dust:nth-child(6n + 1) {
   left: 18%;
@@ -238,6 +313,28 @@ body {
   top: 17%;
   animation-delay: -1.2s;
 }
+.intro-dust:nth-child(n + 7) {
+  margin-left: 7%;
+  margin-top: 12%;
+  animation-duration: 7s;
+}
+.intro-dust:nth-child(n + 13) {
+  margin-left: -8%;
+  margin-top: -14%;
+  animation-duration: 6s;
+}
+.intro-dust:nth-child(n + 19) {
+  margin-left: 13%;
+  margin-top: 23%;
+  width: 2px;
+  height: 2px;
+  filter: blur(0.5px);
+}
+.intro-dust:nth-child(n + 25) {
+  margin-left: -4%;
+  margin-top: 31%;
+  animation-duration: 8s;
+}
 .intro-logo {
   position: absolute;
   inset: 0;
@@ -248,6 +345,7 @@ body {
   position: relative;
   width: min(430px, 76vw, 65vh);
   aspect-ratio: 1 / 1.12;
+  perspective: 900px;
 }
 .intro-gta {
   position: absolute;
@@ -261,11 +359,28 @@ body {
 .intro-gta text {
   font-family: var(--font-display);
   font-weight: 900;
-  fill: var(--intro-paper);
+  fill: url(#gta-satin);
   stroke: var(--intro-ink);
   stroke-width: 9px;
   stroke-linejoin: round;
   paint-order: stroke fill;
+}
+.satin-shadow {
+  stop-color: var(--intro-satin-shadow);
+}
+.satin-highlight {
+  stop-color: var(--intro-paper);
+}
+.satin-body {
+  stop-color: var(--intro-satin-body);
+}
+.logo-depth {
+  flood-color: var(--intro-ink);
+  flood-opacity: 0.95;
+}
+.logo-bevel-light {
+  flood-color: var(--intro-paper);
+  flood-opacity: 0.65;
 }
 .intro-vi {
   position: absolute;
@@ -280,6 +395,50 @@ body {
 }
 .vi-outline {
   fill: var(--intro-ink);
+  stroke: url(#vi-edge);
+  stroke-width: 1.5;
+}
+.intro-vi > .vi-outline {
+  filter: drop-shadow(-2px 0 3px color-mix(in oklab, var(--intro-cyan) 60%, transparent))
+    drop-shadow(2px 3px 9px color-mix(in oklab, var(--intro-pink) 60%, transparent));
+}
+.vi-rim {
+  fill: none;
+  stroke: url(#vi-edge);
+  stroke-width: 1.3;
+  opacity: 0.85;
+}
+.vi-clouds {
+  fill: none;
+  stroke: var(--intro-paper);
+  stroke-width: 5;
+  opacity: 0.09;
+}
+.vi-water {
+  fill: var(--intro-violet);
+  opacity: 0.2;
+}
+.vi-distant-palms {
+  fill: var(--intro-violet);
+  opacity: 0.6;
+}
+.palm-rim {
+  fill: none;
+  stroke: var(--intro-sunset);
+  stroke-width: 0.8;
+  opacity: 0.35;
+}
+.sweep-clear {
+  stop-color: var(--intro-paper);
+  stop-opacity: 0;
+}
+.sweep-light {
+  stop-color: var(--intro-paper);
+  stop-opacity: 0.8;
+}
+.vi-light-sweep {
+  mix-blend-mode: screen;
+  animation: light-sweep 5.5s linear both;
 }
 .vi-palm {
   fill: var(--intro-ink);
@@ -287,7 +446,7 @@ body {
 }
 .vi-sun {
   fill: var(--intro-paper);
-  opacity: 0.25;
+  opacity: 0.5;
 }
 .vi-horizon {
   stroke: var(--intro-paper);
@@ -340,10 +499,16 @@ body {
 .intro-screen[data-phase="complete"] .intro-atmosphere {
   visibility: hidden;
 }
+.intro-screen[data-phase="complete"] .intro-bloom {
+  visibility: hidden;
+}
 @keyframes backdrop-out {
   0%,
   27.27% {
     opacity: 1;
+  }
+  45% {
+    opacity: 0.35;
   }
   54.54%,
   100% {
@@ -354,16 +519,19 @@ body {
   0% {
     opacity: 0;
     transform: translateY(12px) scale(0.94);
+    filter: blur(3px);
   }
   14%,
   27.27% {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
   54.54%,
   100% {
     opacity: 0;
-    transform: translateY(-8px) scale(1);
+    transform: translateY(-16px) translateZ(-120px) scale(0.9);
+    filter: blur(6px);
   }
 }
 @keyframes vi-sequence {
@@ -379,26 +547,86 @@ body {
   54.54% {
     opacity: 1;
     transform: translateY(-18%) scale(1);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.95, 0.5);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.94, 0.38);
+    filter: blur(0);
   }
-  78% {
-    opacity: 1;
-    transform: translateY(-18%) scale(5);
-    animation-timing-function: cubic-bezier(0.65, 0, 0.85, 0.4);
+  86% {
+    opacity: 0.95;
+    transform: translateY(-18%) scale(7);
+    filter: blur(0.3px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
   }
   100% {
     opacity: 0;
     transform: translateY(-18%) scale(30);
+    filter: blur(1.5px);
+  }
+}
+@keyframes light-sweep {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateX(-220px);
+  }
+  35% {
+    opacity: 0.8;
+    transform: translateX(-220px);
+  }
+  51% {
+    opacity: 0.8;
+    transform: translateX(600px);
+  }
+  54%,
+  100% {
+    opacity: 0;
+    transform: translateX(600px);
+  }
+}
+@keyframes ambient-breathe {
+  from {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes mist-drift {
+  from {
+    transform: translate3d(-3%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+  }
+}
+@keyframes tunnel-bloom {
+  0%,
+  78% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  88% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  94% {
+    opacity: 0.35;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
   }
 }
 @keyframes dust-drift {
   from {
     opacity: 0.15;
-    transform: translateY(8px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 0.65;
-    transform: translateY(-12px);
+    transform: translate3d(18px, -24px, 0);
   }
 }
 @media (max-width: 600px) {
@@ -408,14 +636,24 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .intro-ambient,
+  .intro-mist {
+    animation: none;
+  }
+  .vi-light-sweep,
+  .intro-bloom {
+    display: none;
+  }
   .intro-dust {
     animation: none;
   }
   .intro-gta {
     animation-name: gta-reduced;
+    filter: none;
   }
   .intro-vi {
     animation-name: vi-reduced;
+    filter: none;
   }
   @keyframes gta-reduced {
     0% {

@@ -36,3 +36,4 @@ use the editor.
 - Keep the intro artwork as inline SVG and animate transform/opacity in the global design system so the zoom remains resolution-independent.
 - Keep document backgrounds transparent; only the temporary intro layer owns a backdrop so transparent-window hosts can show through.
 - Use the intro sequence hook for lifecycle and replay cleanup; keep its phase boundaries aligned with the CSS keyframes.
+- Keep atmospheric noise static inside a drifting SVG layer and confine bloom/blur to the intro timeline to avoid per-frame noise generation and preserve the transparent end state.
